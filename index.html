@@ -170,10 +170,10 @@
     }
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}}
 
-    /* Blog and local document viewer */
+    /* Blog and linked presentation */
     .blog-article{display:grid;grid-template-columns:1.15fr .85fr;gap:36px;align-items:start;background:#fff;border:1px solid #e0e2d8;border-radius:20px;padding:40px;box-shadow:var(--shadow)}
     .article-meta{display:flex;align-items:center;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:12px;font-weight:700;margin-bottom:18px}
-    .blog-article h3,.viewer-panel h3{font-family:Manrope,sans-serif;font-size:clamp(22px,2.3vw,29px);line-height:1.3;color:var(--forest-deep);letter-spacing:-.7px;margin:0 0 16px}
+    .blog-article h3{font-family:Manrope,sans-serif;font-size:clamp(22px,2.3vw,29px);line-height:1.3;color:var(--forest-deep);letter-spacing:-.7px;margin:0 0 16px}
     .blog-article p{font-size:15px;line-height:1.9;color:#53645d;margin:0 0 14px}
     .blog-article p:last-child{margin-bottom:0}
     .blog-article code:not(pre code){color:var(--forest);background:#edf3ee;padding:2px 5px;border-radius:4px}
@@ -182,35 +182,16 @@
     .code-example pre{font:13px/1.85 ui-monospace,SFMono-Regular,Consolas,monospace;margin:0;padding:20px;overflow:auto}
     .code-key{color:#d8c69b}.code-fn{color:#9bd6c7}.code-plain{color:#b4c9c2}
     .code-caption{display:block;color:#b4c9c2;padding:0 18px 16px;font-size:12px;line-height:1.6}
-    .viewer-panel{background:#fff;border:1px solid #e0e2d8;border-radius:20px;padding:30px;box-shadow:var(--shadow);min-width:0}
-    .dropzone{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;min-height:220px;padding:28px 18px;border:2px dashed #b9c8be;border-radius:14px;text-align:center;background:#f5f8f4;transition:background .2s,border-color .2s}
-    .dropzone.dragging{background:#e0ede4;border-color:var(--forest)}
-    .upload-icon{display:grid;place-items:center;border-radius:12px;background:#e4eee6;color:var(--forest);width:48px;height:48px;font-size:29px;font-weight:800}
-    .dropzone strong{font-size:16px;color:var(--forest-deep)}.dropzone small{color:var(--muted);font-size:12px;line-height:1.5}
-    .viewer-btn{border:1px solid var(--forest);background:var(--forest);color:white;font-size:13px;font-weight:800;border-radius:8px;padding:10px 15px;cursor:pointer}
-    .viewer-btn:hover{background:var(--forest-deep)}
-    .viewer-btn.secondary{border-color:var(--line);background:white;color:var(--forest)}
-    .viewer-btn.secondary:hover{background:#eef3ef}
-    .file-input{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-    .privacy-note{display:flex;align-items:flex-start;gap:8px;margin:15px 0 0;font-size:12px;color:var(--muted);line-height:1.6}
-    .file-status{margin:12px 0 0;font-size:13px;line-height:1.6;color:var(--forest)}
-    .file-status:empty{display:none}.file-status.error{color:var(--umber)}
-    .preview-card{margin-top:22px;border:1px solid #dce3dc;border-radius:13px;overflow:hidden;background:#eef2ed;min-width:0}
-    .preview-card[hidden],.preview-actions [hidden]{display:none}
-    .preview-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px;background:white;border-bottom:1px solid #dce3dc;flex-wrap:wrap}
-    .preview-info{flex:1 1 170px;min-width:0}.preview-info strong{display:block;color:var(--forest-deep);overflow-wrap:anywhere;font-size:14px}.preview-info small{display:block;color:var(--muted);font-size:12px;margin-top:4px}
-    .preview-actions{display:flex;flex-wrap:wrap;gap:7px;align-items:center}
-    .preview-body{min-height:220px;display:flex;justify-content:center;align-items:center;padding:14px;overflow:auto}
-    .preview-body iframe{display:block;width:100%;height:clamp(360px,63vh,720px);border:0;border-radius:5px;background:white}
-    .preview-body img{display:block;max-width:100%;max-height:68vh;object-fit:contain}
-    .preview-body pre{margin:0;padding:20px;width:100%;min-height:190px;max-height:65vh;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;background:#fafbf8;border-radius:8px;font:13px/1.75 ui-monospace,Consolas,monospace;color:var(--forest-deep)}
-    .preview-card:fullscreen,.preview-card.presentation{margin:0;border:none;border-radius:0;background:#edf1eb;display:flex;flex-direction:column;width:100%;height:100%}
-    .preview-card.presentation{position:fixed;inset:0;z-index:100}
-    .preview-card:fullscreen .preview-toolbar,.preview-card.presentation .preview-toolbar{flex-shrink:0}
-    .preview-card:fullscreen .preview-body,.preview-card.presentation .preview-body{flex:1;min-height:0;align-items:center}
-    .preview-card:fullscreen iframe,.preview-card.presentation iframe{height:100%}
-    .preview-card:fullscreen img,.preview-card.presentation img{max-height:100%}
-    .preview-card:fullscreen pre,.preview-card.presentation pre{height:100%;max-height:none;font-size:clamp(15px,2vw,22px)}
+    .slides-panel{background:#fff;border:1px solid #e0e2d8;border-radius:20px;padding:26px;box-shadow:var(--shadow);min-width:0}
+    .slides-toolbar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;margin-bottom:18px}
+    .slides-info{display:flex;align-items:center;gap:12px;min-width:0}
+    .slides-icon{display:grid;place-items:center;width:46px;height:46px;border-radius:11px;background:#f2ecdc;color:var(--forest);font-size:23px;font-weight:800;flex-shrink:0}
+    .slides-info strong{display:block;font-size:16px;color:var(--forest-deep)}
+    .slides-info small{display:block;font-size:12px;color:var(--muted);margin-top:4px}
+    .slides-link{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--forest);color:white;border-radius:8px;font-size:13px;font-weight:800;padding:12px 17px}
+    .slides-link:hover{background:var(--forest-deep)}
+    .slides-frame{display:block;width:100%;aspect-ratio:16/10;max-height:680px;border:0;border-radius:12px;background:#f0f3ef}
+    @media(max-width:720px){.slides-panel{padding:15px}.slides-link{width:100%}.slides-frame{aspect-ratio:16/10;min-height:220px}}
     @media(max-width:1060px) and (min-width:721px){
       .nav-wrap{gap:12px}.nav-links{gap:12px}.nav-links a{font-size:12px}
     }
@@ -221,9 +202,7 @@
     }
     @media(max-width:720px){
       .blog-article{grid-template-columns:1fr;gap:24px;padding:24px}
-      .viewer-panel{padding:17px}.dropzone{min-height:195px}
-      .preview-toolbar{padding:11px}.preview-actions{width:100%}.viewer-btn{padding:9px 11px;font-size:12px}
-      .preview-body{padding:8px}.code-example pre{font-size:12px;padding:15px}
+      .code-example pre{font-size:12px;padding:15px}
     }
   </style>
 </head>
@@ -237,7 +216,7 @@
         <a href="#skills" data-i18n="navSkills">Yetenekler</a>
         <a href="#projects" data-i18n="navProjects">Projeler</a>
         <a href="#blog" data-i18n="navBlog">Blog</a>
-        <a href="#file-viewer" data-i18n="navViewer">Dosya</a>
+        <a href="#presentation" data-i18n="navPresentation">Sunum</a>
         <a href="#education" data-i18n="navEducation">Eğitim</a>
         <a href="#contact" data-i18n="navContact">İletişim</a>
       </nav>
@@ -359,30 +338,18 @@
       </div>
     </section>
 
-    <section class="section" id="file-viewer">
+    <section class="section" id="presentation">
       <div class="container">
-        <div class="section-head"><span class="section-number">05 / <span data-i18n="viewerLabel">DOSYA GÖRÜNTÜLEYİCİ</span></span><h2 data-i18n="viewerTitle">Dosyanı görüntüle.</h2><p data-i18n="viewerIntro">PDF, görsel veya metin dosyasını seç ve tarayıcında önizle. Dosyanın içeriğini tam ekran da inceleyebilirsin.</p></div>
-        <div class="viewer-panel">
-          <div class="dropzone" id="dropzone">
-            <span class="upload-icon" aria-hidden="true">↑</span>
-            <strong data-i18n="dropTitle">Dosyanı buraya sürükle</strong>
-            <small data-i18n="dropFormats">PDF, JPG, PNG, WEBP, GIF, TXT, CSV, JSON ve kod dosyaları · 25 MB</small>
-            <input class="file-input" id="fileInput" type="file" accept=".pdf,.jpg,.jpeg,.png,.webp,.gif,.bmp,.txt,.md,.csv,.json,.js,.ts,.html,.css,.py,.java,.c,.cpp,.h,.hpp,.sql,.xml,.log,.rs,.go,.php,.yaml,.yml,.sh,.dart,.rb,.cs,.kt,.swift,.ini,.config,.tsv" tabindex="-1" aria-label="Select file">
-            <button type="button" id="chooseFile" class="viewer-btn" data-i18n="chooseFile">Dosya Seç</button>
-          </div>
-          <p class="privacy-note"><span aria-hidden="true">●</span><span data-i18n="viewerPrivacy">Dosyan yalnızca kendi tarayıcında açılır; sunucuya yüklenmez veya saklanmaz.</span></p>
-          <p class="file-status" id="fileStatus" role="status" aria-live="polite"></p>
-          <div class="preview-card" id="previewCard" hidden>
-            <div class="preview-toolbar">
-              <div class="preview-info"><strong id="fileName"></strong><small id="fileSize"></small></div>
-              <div class="preview-actions">
-                <button class="viewer-btn" type="button" id="fullscreenBtn" data-i18n="fullscreen">Tam Ekran</button>
-                <a class="viewer-btn secondary" id="openFile" target="_blank" rel="noopener noreferrer" data-i18n="openFile" hidden>PDF Aç</a>
-                <button class="viewer-btn secondary" type="button" id="clearFile" data-i18n="clearFile">Kaldır</button>
-              </div>
+        <div class="section-head"><span class="section-number">05 / <span data-i18n="presentationLabel">SUNUM</span></span><h2 data-i18n="presentationTitle">Sunumumu incele.</h2><p data-i18n="presentationIntro">Sunumu aşağıda görüntüleyebilir veya Google Slaytlar üzerinden açabilirsin.</p></div>
+        <div class="slides-panel">
+          <div class="slides-toolbar">
+            <div class="slides-info">
+              <span class="slides-icon" aria-hidden="true">▤</span>
+              <div><strong data-i18n="presentationName">Proje Sunumu</strong><small>Google Slides</small></div>
             </div>
-            <div class="preview-body" id="previewBody"></div>
+            <a class="slides-link" href="https://docs.google.com/presentation/d/12xI2wW00KPI3-gqM37PV_MIsoCke95tM/edit?usp=sharing" target="_blank" rel="noopener noreferrer"><span data-i18n="presentationOpen">Sunumu Aç</span><span aria-hidden="true">↗</span></a>
           </div>
+          <iframe class="slides-frame" src="https://docs.google.com/presentation/d/12xI2wW00KPI3-gqM37PV_MIsoCke95tM/embed?start=false&amp;loop=false&amp;delayms=3000" title="Google Slides" loading="lazy" allowfullscreen></iframe>
         </div>
       </div>
     </section>
@@ -412,7 +379,7 @@
     const translations = {
       tr: {
         navBlog:"Blog",
-        navViewer:"Dosya",
+        navPresentation:"Sunum",
         blogLabel:"BLOG",
         blogTitle:"Yazılım notlarım.",
         blogIntro:"Programlamaya dair kısa, örneklerle desteklenen notlar.",
@@ -422,26 +389,11 @@
         articleBody:"async ile tanımlanan fonksiyon her zaman bir Promise döndürür. await, bu Promise sonuçlanana kadar yalnızca ilgili async fonksiyonun yürütülmesini bekletir; tüm JavaScript programını durdurmaz. Hataları try/catch ile yönetebiliriz.",
         articleEnd:"Örnekte veri hazırlanıncaya kadar beklenir ve ardından sonuç konsola yazdırılır. Bu yapı, Promise zincirlerine kıyasla kodu daha okunabilir hâle getirebilir.",
         articleCaption:"Çıktı: Hello, JavaScript!",
-        viewerLabel:"DOSYA GÖRÜNTÜLEYİCİ",
-        viewerTitle:"Dosyanı görüntüle.",
-        viewerIntro:"PDF, görsel veya metin dosyasını seç ve tarayıcında önizle. Dosyanın içeriğini tam ekran da inceleyebilirsin.",
-        dropTitle:"Dosyanı buraya sürükle",
-        dropFormats:"PDF, JPG, PNG, WEBP, GIF, TXT, CSV, JSON ve kod dosyaları · 25 MB",
-        chooseFile:"Dosya Seç",
-        viewerPrivacy:"Dosyan yalnızca kendi tarayıcında açılır; sunucuya yüklenmez veya saklanmaz.",
-        fullscreen:"Tam Ekran",
-        exitFullscreen:"Tam Ekrandan Çık",
-        openFile:"PDF Aç",
-        clearFile:"Kaldır",
-        fileReady:"Dosya önizlemeye hazır.",
-        fileLoading:"Dosya okunuyor…",
-        fileUnsupported:"Bu dosya türü desteklenmiyor. PDF, görsel veya metin dosyası seç.",
-        fileTooLarge:"Dosya 25 MB sınırını aşıyor.",
-        textTooLarge:"Metin dosyaları için sınır 2 MB.",
-        fileError:"Dosya görüntülenemedi. Başka bir dosya seç.",
-        emptyText:"Bu metin dosyası boş.",
-        fileRemoved:"Dosya kaldırıldı.",
-        multipleFiles:"Lütfen bir seferde yalnızca bir dosya seç.",
+        presentationLabel:"SUNUM",
+        presentationTitle:"Sunumumu incele.",
+        presentationIntro:"Sunumu aşağıda görüntüleyebilir veya Google Slaytlar üzerinden açabilirsin.",
+        presentationName:"Proje Sunumu",
+        presentationOpen:"Sunumu Aç",
         navHome:'Ana Sayfa',navAbout:'Hakkımda',navSkills:'Yetenekler',navProjects:'Projeler',navEducation:'Eğitim',navContact:'İletişim',
         heroBadge:'PORTFOLYO · 2026',heroRole:'Bilgisayar Mühendisliği Öğrencisi',heroDesc:'Merhaba! Ben Yusuf. Yazılım geliştirme, web teknolojileri ve işlevsel dijital deneyimler tasarlamakla ilgilenen 4. sınıf bilgisayar mühendisliği öğrencisiyim.',heroProjects:'Projelerimi İncele',heroContact:'İletişime Geç',idStudent:'4. SINIF · NEÜ',
         aboutLabel:'HAKKIMDA',aboutTitle:'Fikirleri koda dönüştürmek.',aboutText:"Necmettin Erbakan Üniversitesi'nde 4. sınıf Bilgisayar Mühendisliği öğrencisiyim. Web geliştirme ve programlama alanlarında kendimi geliştiriyor, öğrendiklerimi gerçek projelere dönüştürmeye odaklanıyorum. Sade tasarımı, temiz kodu ve kullanıcı deneyimini önemsiyorum.",aboutFocusLabel:'Odak Alanım',aboutFocus:'Yazılım ve Web Geliştirme',aboutLocationLabel:'Konum',aboutLanguagesLabel:'Site Dilleri',
@@ -452,7 +404,7 @@
       },
       en: {
         navBlog:"Blog",
-        navViewer:"File Viewer",
+        navPresentation:"Presentation",
         blogLabel:"BLOG",
         blogTitle:"My software notes.",
         blogIntro:"Short programming notes with practical examples.",
@@ -462,26 +414,11 @@
         articleBody:"An async function always returns a Promise. await pauses only the execution of that async function until the Promise settles; it does not stop the entire JavaScript program. We can manage errors with try/catch.",
         articleEnd:"In the example, the function waits for the data and then logs it to the console. This approach can make code easier to read than Promise chains.",
         articleCaption:"Output: Hello, JavaScript!",
-        viewerLabel:"FILE VIEWER",
-        viewerTitle:"Preview your file.",
-        viewerIntro:"Choose a PDF, image, or text file and preview it in your browser. You can also view its contents in full screen.",
-        dropTitle:"Drag your file here",
-        dropFormats:"PDF, JPG, PNG, WEBP, GIF, TXT, CSV, JSON and code files · 25 MB",
-        chooseFile:"Choose File",
-        viewerPrivacy:"Your file opens only in your own browser; it is not uploaded or stored on a server.",
-        fullscreen:"Full Screen",
-        exitFullscreen:"Exit Full Screen",
-        openFile:"Open PDF",
-        clearFile:"Remove",
-        fileReady:"Your file is ready to preview.",
-        fileLoading:"Reading file…",
-        fileUnsupported:"Unsupported file type. Choose a PDF, image, or text file.",
-        fileTooLarge:"The file exceeds the 25 MB limit.",
-        textTooLarge:"Text files are limited to 2 MB.",
-        fileError:"The file could not be displayed. Choose a different file.",
-        emptyText:"This text file is empty.",
-        fileRemoved:"File removed.",
-        multipleFiles:"Please choose only one file at a time.",
+        presentationLabel:"PRESENTATION",
+        presentationTitle:"Explore my presentation.",
+        presentationIntro:"View the presentation below or open it in Google Slides.",
+        presentationName:"Project Presentation",
+        presentationOpen:"Open Presentation",
         navHome:'Home',navAbout:'About',navSkills:'Skills',navProjects:'Projects',navEducation:'Education',navContact:'Contact',
         heroBadge:'PORTFOLIO · 2026',heroRole:'Computer Engineering Student',heroDesc:'Hello! I am Yusuf, a fourth-year Computer Engineering student interested in software development, web technologies, and creating useful digital experiences.',heroProjects:'Explore My Work',heroContact:'Get in Touch',idStudent:'4TH YEAR · NEU',
         aboutLabel:'ABOUT ME',aboutTitle:'Turning ideas into code.',aboutText:'I am a fourth-year Computer Engineering student at Necmettin Erbakan University. I am developing my skills in web development and programming, with a focus on transforming what I learn into real projects. I value thoughtful design, clean code, and user experience.',aboutFocusLabel:'My Focus',aboutFocus:'Software & Web Development',aboutLocationLabel:'Location',aboutLanguagesLabel:'Website Languages',
@@ -508,7 +445,6 @@
       const description=document.querySelector('meta[name="description"]');
       if(description)description.content=lang==='tr'?'Yusuf Hac Yusuf | Bilgisayar Mühendisliği öğrencisi. Yazılım geliştirme, web teknolojileri ve projeler.':'Yusuf Hac Yusuf | Computer Engineering student. Software development, web technologies, and projects.';
       try{localStorage.setItem('portfolioLanguage',lang)}catch(e){}
-      document.dispatchEvent(new Event('portfolio:language'));
     }
     trBtn.addEventListener('click',()=>setLanguage('tr'));
     enBtn.addEventListener('click',()=>setLanguage('en'));
@@ -526,138 +462,6 @@
     let storedLang='tr';
     try{storedLang=localStorage.getItem('portfolioLanguage')||'tr'}catch(e){}
     setLanguage(translations[storedLang]?storedLang:'tr');
-
-    // Files stay local: preview PDF/images via object URLs, text via textContent.
-    const fileInput=document.getElementById('fileInput');
-    const chooseFile=document.getElementById('chooseFile');
-    const dropzone=document.getElementById('dropzone');
-    const previewCard=document.getElementById('previewCard');
-    const previewBody=document.getElementById('previewBody');
-    const fileName=document.getElementById('fileName');
-    const fileSize=document.getElementById('fileSize');
-    const fileStatus=document.getElementById('fileStatus');
-    const fullscreenBtn=document.getElementById('fullscreenBtn');
-    const openFile=document.getElementById('openFile');
-    const clearFile=document.getElementById('clearFile');
-    const rasterTypes={jpg:'image/jpeg',jpeg:'image/jpeg',png:'image/png',webp:'image/webp',gif:'image/gif',bmp:'image/bmp'};
-    const textExtensions=new Set('txt md csv json js ts html css py java c cpp h hpp sql xml log rs go php yaml yml sh dart rb cs kt swift ini config tsv'.split(' '));
-    let objectUrl=null, loadVersion=0, activeFile=null, statusKey='', statusError=false, emptyTextNode=null;
-    const word=(key)=>translations[document.documentElement.lang]?.[key]||translations.tr[key]||key;
-    function setStatus(key='',error=false){
-      statusKey=key;statusError=error;
-      fileStatus.textContent=key?word(key):'';
-      fileStatus.classList.toggle('error',error);
-    }
-    function formatSize(bytes){
-      const locale=document.documentElement.lang==='tr'?'tr-TR':'en-US';
-      const n=(v)=>new Intl.NumberFormat(locale,{maximumFractionDigits:1}).format(v);
-      return bytes>=1048576?n(bytes/1048576)+' MB':bytes>=1024?n(bytes/1024)+' KB':n(bytes)+' B';
-    }
-    function isPresentation(){
-      return document.fullscreenElement===previewCard||previewCard.classList.contains('presentation');
-    }
-    function updateViewerLanguage(){
-      setStatus(statusKey,statusError);
-      fullscreenBtn.textContent=word(isPresentation()?'exitFullscreen':'fullscreen');
-      fileInput.setAttribute('aria-label',word('chooseFile'));
-      if(activeFile)fileSize.textContent=formatSize(activeFile.size);
-      if(emptyTextNode)emptyTextNode.textContent=word('emptyText');
-    }
-    document.addEventListener('portfolio:language',updateViewerLanguage);
-    function leavePresentation(){
-      if(document.fullscreenElement===previewCard&&document.exitFullscreen)document.exitFullscreen().catch(()=>{});
-      previewCard.classList.remove('presentation');
-      document.body.style.overflow='';
-      updateViewerLanguage();
-    }
-    function resetPreview(){
-      leavePresentation();
-      previewBody.replaceChildren();
-      if(objectUrl){URL.revokeObjectURL(objectUrl);objectUrl=null;}
-      activeFile=null;emptyTextNode=null;
-      previewCard.hidden=true;openFile.hidden=true;openFile.removeAttribute('href');
-    }
-    function rejectFile(key){
-      fileStatus.classList.add('error');
-      setStatus(key,true);
-    }
-    async function previewFile(file){
-      const current=++loadVersion;
-      resetPreview();
-      setStatus('fileLoading');
-      if(!file){setStatus();return;}
-      if(file.size>25*1024*1024){rejectFile('fileTooLarge');return;}
-      const ext=file.name.includes('.')?file.name.split('.').pop().toLowerCase():'';
-      const isPdf=ext==='pdf'||file.type==='application/pdf';
-      const imageType=rasterTypes[ext]||Object.values(rasterTypes).find(type=>type===file.type);
-      const isText=textExtensions.has(ext)||file.type.startsWith('text/');
-      if(!isPdf&&!imageType&&!isText){rejectFile('fileUnsupported');return;}
-      if(!isPdf&&!imageType&&file.size>2*1024*1024){rejectFile('textTooLarge');return;}
-      try{
-        let el;
-        if(isPdf){
-          objectUrl=URL.createObjectURL(new Blob([file],{type:'application/pdf'}));
-          el=document.createElement('iframe');
-          el.title=file.name;
-          el.src=objectUrl;
-          openFile.href=objectUrl;
-          openFile.hidden=false;
-        }else if(imageType){
-          objectUrl=URL.createObjectURL(new Blob([file],{type:imageType}));
-          el=document.createElement('img');el.alt=file.name;
-          el.onload=()=>{if(current===loadVersion)setStatus('fileReady');};
-          el.onerror=()=>{if(current===loadVersion){resetPreview();rejectFile('fileError');}};
-          el.src=objectUrl;
-        }else{
-          const content=await file.text();
-          if(current!==loadVersion)return;
-          el=document.createElement('pre');
-          if(content.length===0){emptyTextNode=el;el.textContent=word('emptyText');}
-          else el.textContent=content;
-        }
-        if(current!==loadVersion)return;
-        activeFile=file;
-        fileName.textContent=file.name;
-        fileSize.textContent=formatSize(file.size);
-        previewBody.append(el);
-        previewCard.hidden=false;
-        if(!imageType)setStatus('fileReady');
-      }catch(err){
-        if(current===loadVersion){resetPreview();rejectFile('fileError');}
-      }
-    }
-    chooseFile.addEventListener('click',()=>fileInput.click());
-    fileInput.addEventListener('change',()=>{
-      const selected=fileInput.files[0];
-      fileInput.value='';
-      if(selected)previewFile(selected);
-    });
-    document.getElementById('file-viewer').addEventListener('dragover',e=>{if(e.dataTransfer?.types.includes('Files'))e.preventDefault();});
-    document.getElementById('file-viewer').addEventListener('drop',e=>{if(e.dataTransfer?.types.includes('Files'))e.preventDefault();});
-    for(const name of ['dragenter','dragover']){
-      dropzone.addEventListener(name,e=>{e.preventDefault();dropzone.classList.add('dragging');if(e.dataTransfer)e.dataTransfer.dropEffect='copy';});
-    }
-    dropzone.addEventListener('dragleave',e=>{if(!dropzone.contains(e.relatedTarget))dropzone.classList.remove('dragging');});
-    dropzone.addEventListener('drop',e=>{
-      e.preventDefault();dropzone.classList.remove('dragging');
-      const files=e.dataTransfer?.files;
-      if(files?.length===1)previewFile(files[0]);
-      else if(files?.length>1)rejectFile('multipleFiles');
-    });
-    clearFile.addEventListener('click',()=>{
-      ++loadVersion;resetPreview();setStatus('fileRemoved');chooseFile.focus();
-    });
-    fullscreenBtn.addEventListener('click',async ()=>{
-      if(isPresentation()){leavePresentation();return;}
-      try{
-        if(previewCard.requestFullscreen)await previewCard.requestFullscreen();
-        else throw new Error('Fullscreen unavailable');
-      }catch(e){previewCard.classList.add('presentation');document.body.style.overflow='hidden';}
-      updateViewerLanguage();
-    });
-    document.addEventListener('fullscreenchange',updateViewerLanguage);
-    document.addEventListener('keydown',e=>{if(e.key==='Escape'&&previewCard.classList.contains('presentation'))leavePresentation();});
-    updateViewerLanguage();
 
   </script>
 </body>
